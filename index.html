@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Culinari - Seu Portal de Receitas</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="perfil-box" role="complementary">
+        <img src="assets/Culinari.png" alt="Logo Culinari" class="logo">
+        <h2 id="nomeUsuario">Visitante</h2>
+        <ul>
+            <li>Qtd. Receitas: <span id="qtdReceitas">0</span></li>
+            <li>Total de Porções: <span id="totalPorcoes">0</span></li>
+        </ul>
+        <button id="btnPublicar" disabled aria-disabled="true">Publicar Receita</button>
+    </aside>
+
+    <main role="main">
+        <nav class="filtros" aria-label="Filtros de Receitas">
+            <button class="filtro-btn active" data-categoria="">Todos</button>
+            <button class="filtro-btn" data-categoria="Entradas">Entradas</button>
+            <button class="filtro-btn" data-categoria="Prato Principal">Prato Principal</button>
+            <button class="filtro-btn" data-categoria="Sobremesas">Sobremesas</button>
+        </nav>
+
+        <section class="feed" aria-live="polite">
+            <article class="receita" aria-labelledby="titulo-exemplo">
+                <header class="receita-header">
+                    <img src="assets/user.png" alt="Foto de Perfil do Autor" class="perfil-img">
+                    <h3 class="titulo-receita" id="titulo-exemplo">Receita Exemplo</h3>
+                </header>
+                <img src="assets/receita.jpg" alt="Foto da Receita" class="foto-receita">
+                <p>Categoria: <strong>Prato Principal</strong></p>
+                <p>Tempo: Preparo: 30 min | Cozimento: 45 min | Rendimento: 4 porções</p>
+                <div class="interacoes">
+                    <button class="like" aria-label="Curtir receita">
+                        <img src="assets/favorito.svg" alt="" class="icon-like">
+                        <span class="like-count" aria-live="off">0</span>
+                    </button>
+                    <button class="avaliacao" aria-label="Avaliar receita">
+                        <img src="assets/avaliacao.svg" alt="" class="icon-avaliacao">
+                        <span class="avaliacao-count" aria-live="off">0</span>
+                    </button>
+                </div>
+            </article>
+            </section>
+
+        <section class="paginacao" aria-label="Navegação de Paginação">
+            <button id="btnAnterior" aria-label="Página Anterior">Anterior</button>
+            <span id="paginaAtual" aria-current="page">1</span>
+            <button id="btnProximo" aria-label="Próxima Página">Próximo</button>
+        </section>
+    </main>
+
+    <div id="modalLogin" class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloLogin">
+        <div class="modal-content">
+            <button class="close" aria-label="Fechar Modal de Login">&times;</button>
+            <h2 id="tituloLogin">Login</h2>
+            <input type="email" id="emailLogin" placeholder="Email" required>
+            <input type="password" id="senhaLogin" placeholder="Senha" required>
+            <p id="erroLogin" class="erro" role="alert" aria-live="assertive"></p>
+            <button id="btnLogin">Entrar</button>
+            <button id="btnCancelar">Cancelar</button>
+        </div>
+    </div>
+
+    <div id="modalPublicar" class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloPublicar">
+        <div class="modal-content">
+            <button class="close" aria-label="Fechar Modal de Publicação">&times;</button>
+            <h2 id="tituloPublicar">Publique sua Receita</h2>
+            <input type="text" id="tituloReceita" placeholder="Título" required>
+            <select id="categoriaReceita" required>
+                <option value="">Selecione Categoria</option>
+                <option value="Entradas">Entradas</option>
+                <option value="Prato Principal">Prato Principal</option>
+                <option value="Sobremesas">Sobremesas</option>
+            </select>
+            <textarea id="descricaoReceita" placeholder="Descrição da Receita (Ingredientes e Modo de Preparo)" required></textarea>
+            <input type="number" id="tempoPreparo" placeholder="Tempo de Preparo (min)" min="1" required>
+            <input type="number" id="tempoCozimento" placeholder="Tempo de Cozimento (min)" min="0" required>
+            <input type="number" id="rendimento" placeholder="Rendimento (porções)" min="1" required>
+            <button id="btnSalvarReceita">Salvar Receita</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
